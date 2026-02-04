@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bkgsgplmdrdk4"]
+
+[ext_resource type="Script" path="res://scripts/ball.gd" id="1_ball"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ball"]
+radius = 12.0
+
+[node name="Ball" type="CharacterBody2D" unique_id=1418295934]
+script = ExtResource("1_ball")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=327672086]
+shape = SubResource("CircleShape2D_ball")
+
+[node name="Visual" type="Node2D" parent="." unique_id=965929128]
+position = Vector2(-12, -12)
+
+[node name="OuterGlow" type="ColorRect" parent="Visual" unique_id=702122335]
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 27.0
+offset_bottom = 27.0
+color = Color(1, 0.6, 0.3, 0.4)
+
+[node name="MainGlow" type="ColorRect" parent="Visual" unique_id=1473587466]
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 26.0
+offset_bottom = 26.0
+color = Color(1, 0.7, 0.4, 0.5)
+
+[node name="MainBody" type="ColorRect" parent="Visual" unique_id=753751204]
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(1, 0.8, 0.5, 1)
+
+[node name="GradientOverlay" type="ColorRect" parent="Visual" unique_id=380677345]
+offset_right = 24.0
+offset_bottom = 12.0
+color = Color(1, 0.9, 0.7, 0.7)
+
+[node name="Highlight" type="ColorRect" parent="Visual" unique_id=998307889]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 1, 1, 0.9)
+
+[node name="Highlight2" type="ColorRect" parent="Visual" unique_id=1658584959]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 10.0
+offset_bottom = 10.0
+color = Color(1, 1, 1, 1)
+
+[node name="InnerShadow" type="ColorRect" parent="Visual" unique_id=1648101308]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 24.0
+offset_bottom = 24.0
+color = Color(0.8, 0.5, 0.2, 0.6)

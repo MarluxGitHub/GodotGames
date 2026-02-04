@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bhhi2jtdjpkgu"]
+
+[ext_resource type="Script" uid="uid://cpv1mx3knabr3" path="res://scripts/game_manager.gd" id="1_1"]
+[ext_resource type="Script" uid="uid://dfl4f8egd8b3c" path="res://scripts/ball.gd" id="2_1"]
+[ext_resource type="Script" uid="uid://dyf7ndvn5b6oo" path="res://scripts/paddle.gd" id="3_1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(20, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+
+[node name="GameScreen" type="Node2D" unique_id=1818806525]
+script = ExtResource("1_1")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1273656792]
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(0, 0, 0, 1)
+
+[node name="CenterLine" type="ColorRect" parent="." unique_id=316373814]
+modulate = Color(1, 1, 1, 0.3)
+offset_left = 399.0
+offset_right = 401.0
+offset_bottom = 600.0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1770856657]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=202667861]
+offset_left = 350.0
+offset_top = 50.0
+offset_right = 450.0
+offset_bottom = 100.0
+text = "0 - 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player1Paddle" type="CharacterBody2D" parent="." unique_id=1043992516]
+position = Vector2(50, 300)
+script = ExtResource("3_1")
+action_up = "Player_1_up"
+action_down = "Player_1_down"
+posx = 50
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1Paddle" unique_id=2101137042]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ColorRect" type="ColorRect" parent="Player1Paddle" unique_id=1176215482]
+offset_left = -10.0
+offset_top = -50.0
+offset_right = 10.0
+offset_bottom = 50.0
+
+[node name="Player2Paddle" type="CharacterBody2D" parent="." unique_id=1393916782]
+position = Vector2(750, 300)
+script = ExtResource("3_1")
+action_up = "Player_2_up"
+action_down = "Player_2_down"
+posx = 750
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2Paddle" unique_id=700217288]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ColorRect" type="ColorRect" parent="Player2Paddle" unique_id=74726384]
+offset_left = -10.0
+offset_top = -50.0
+offset_right = 10.0
+offset_bottom = 50.0
+
+[node name="Ball" type="CharacterBody2D" parent="." unique_id=728216552]
+position = Vector2(400, 300)
+script = ExtResource("2_1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=893334246]
+shape = SubResource("RectangleShape2D_2")
+
+[node name="ColorRect" type="ColorRect" parent="Ball" unique_id=2059207416]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0

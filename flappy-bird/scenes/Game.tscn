@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://dp8evae6npb5o"]
+
+[ext_resource type="Script" uid="uid://deiyrot0f7lhd" path="res://scripts/game.gd" id="1_cpr0p"]
+[ext_resource type="PackedScene" uid="uid://da0piv4r65vqx" path="res://scenes/Bird.tscn" id="1_ibkli"]
+[ext_resource type="Texture2D" uid="uid://cn2ioa8qckcyf" path="res://assets/mountains-bg.jpg" id="1_qbsmt"]
+[ext_resource type="PackedScene" uid="uid://b1kgy2ulgpcyq" path="res://scenes/Pipe.tscn" id="2_78awf"]
+
+[node name="Game" type="Node2D" unique_id=1619369988]
+script = ExtResource("1_cpr0p")
+pipeScene = ExtResource("2_78awf")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=97488189]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground" unique_id=323161065]
+motion_mirroring = Vector2(1614, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer" unique_id=1482020845]
+position = Vector2(809, 358.70004)
+scale = Vector2(2, 1.7915)
+texture = ExtResource("1_qbsmt")
+
+[node name="PipeSpawner" type="Timer" parent="." unique_id=2076412317]
+wait_time = 2.0
+
+[node name="Bird" parent="." unique_id=92804321 instance=ExtResource("1_ibkli")]
+position = Vector2(109, 371)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2064370596]
+
+[node name="Score" type="Label" parent="CanvasLayer" unique_id=1160583162]
+offset_left = 1.0
+offset_top = 80.0
+offset_right = 539.0
+offset_bottom = 126.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="CanvasLayer" unique_id=1792968851]
+offset_left = 1.0
+offset_top = 237.0
+offset_right = 540.0
+offset_bottom = 297.0
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+
+[node name="PipeContainer" type="Node" parent="." unique_id=1778368272]
+
+[connection signal="timeout" from="PipeSpawner" to="." method="_on_pipeSpawner_timeout"]
+[connection signal="hit" from="Bird" to="." method="_on_bird_hit"]
